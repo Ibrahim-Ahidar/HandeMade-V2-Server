@@ -5,16 +5,43 @@ const DEFAULT_ORIGINS = [
   "http://127.0.0.1:3000",
 ];
 
+const PRODUCTION_ORIGINS = [
+  "https://hande-made-v2.vercel.app",
+  "https://hande-made-v2-2b54uov5f-ibrahim-ahidars-projects.vercel.app",
+];
+
+/** Vercel preview URLs for this project (hande-made-v2-*.vercel.app). */
+const VERCEL_PREVIEW_ORIGIN = /^https:\/\/hande-made-v2[\w-]*\.vercel\.app$/;
+
+function normalizeOrigin(url) {
+  return url.replace(/\/$/, "");
+}
+
 function buildWhitelist() {
-  const origins = new Set(DEFAULT_ORIGINS);
-  if (process.env.CLIENT_URL) {
-    origins.add(process.env.CLIENT_URL.replace(/\/$/, ""));
+  const origins = new Set(DEFAULT_ORIGINS.map(normalizeOrigin));
+
+  if (process.env.NODE_ENV === "production") {
+    PRODUCTION_ORIGINS.forEach((origin) => origins.add(normalizeOrigin(origin)));
   }
+
+  if (process.env.CLIENT_URL) {
+    process.env.CLIENT_URL.split(",").forEach((url) => {
+      const trimmed = normalizeOrigin(url.trim());
+      if (trimmed) origins.add(trimmed);
+    });
+  }
+
   return [...origins];
 }
 
 const whiteList = buildWhitelist();
 const isProduction = process.env.NODE_ENV === "production";
+
+function isOriginAllowed(origin) {
+  if (whiteList.includes(origin)) return true;
+  if (isProduction && VERCEL_PREVIEW_ORIGIN.test(origin)) return true;
+  return false;
+}
 
 export const corsOptions = {
   origin(origin, callback) {
@@ -25,7 +52,7 @@ export const corsOptions = {
       return callback(null, true);
     }
 
-    if (whiteList.includes(origin)) {
+    if (isOriginAllowed(origin)) {
       return callback(null, true);
     }
 
