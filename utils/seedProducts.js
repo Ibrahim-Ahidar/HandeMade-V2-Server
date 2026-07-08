@@ -1,0 +1,418 @@
+const CATEGORY_IMAGES = {
+  jewelry:
+    "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80",
+  pottery:
+    "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
+  textiles:
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+  woodwork:
+    "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80",
+  paintings:
+    "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&q=80",
+  leather:
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+  "candles-soaps":
+    "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80",
+  "glass-art":
+    "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800&q=80",
+  "mixed-materials":
+    "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80",
+};
+
+function img(category) {
+  const url = CATEGORY_IMAGES[category] || CATEGORY_IMAGES.textiles;
+  return [url, url, url];
+}
+
+/** Seed sellers — matched by sellerKey on each product */
+export const SEED_SELLERS = [
+  {
+    key: "seller1",
+    username: "tiny_paws",
+    email: "seller1@test.com",
+    password: "password123",
+    isSeller: true,
+    profilePicture: "https://i.pravatar.cc/150?img=31",
+    shop: {
+      name: "Tiny Paws Studio",
+      bio: "Amigurumi and crochet home décor from Barcelona",
+      location: "Barcelona, Spain",
+    },
+  },
+  {
+    key: "seller2",
+    username: "earth_thread",
+    email: "seller2@test.com",
+    password: "password123",
+    isSeller: true,
+    profilePicture: "https://i.pravatar.cc/150?img=35",
+    shop: {
+      name: "Earth & Thread Co.",
+      bio: "Nature-inspired macrame jewelry and celestial clay art",
+      location: "Valencia, Spain",
+    },
+  },
+  {
+    key: "seller3",
+    username: "wood_wool",
+    email: "seller3@test.com",
+    password: "password123",
+    isSeller: true,
+    profilePicture: "https://i.pravatar.cc/150?img=34",
+    shop: {
+      name: "Wood & Wool Studio",
+      bio: "Blending natural materials with handmade design",
+      location: "Portland, OR, USA",
+    },
+  },
+];
+
+export const SEED_BUYER = {
+  username: "buyer_demo",
+  email: "buyer@test.com",
+  password: "password123",
+};
+
+export const SEED_ADMIN = {
+  username: "handemade_admin",
+  email: "admin@test.com",
+  password: "password123",
+  role: "admin",
+  isSeller: false,
+  profilePicture: "",
+};
+
+export const SEED_PRODUCTS = [
+  {
+    sellerKey: "seller1",
+    name: "Amigurumi Black Cat Charm",
+    price: 14.99,
+    originalPrice: 19.0,
+    category: "textiles",
+    description:
+      "Handmade crochet black cat charm with big eyes and a cute green sprout. Perfect as a keychain or phone accessory.",
+    longDescription:
+      "This adorable amigurumi black cat charm is crocheted by hand using soft yarn and detailed stitching.",
+    stock: 22,
+    rating: 4.9,
+    reviewCount: 18,
+    featured: true,
+    tags: ["crochet", "amigurumi", "keychain", "cat", "kawaii"],
+    dimensions: "2 x 1.5 inches (without chain)",
+    materials: "Cotton yarn, polyester filling, metal clasp",
+  },
+  {
+    sellerKey: "seller1",
+    name: "Crochet Mini Monstera Plant",
+    price: 23.5,
+    originalPrice: 29.0,
+    category: "textiles",
+    description:
+      "Mini crochet monstera plant in a small pot. Adds greenery to any space without watering.",
+    longDescription:
+      "This charming handmade monstera plant is crocheted with fine cotton yarn, featuring iconic split leaves.",
+    stock: 14,
+    rating: 4.9,
+    reviewCount: 24,
+    featured: true,
+    tags: ["crochet", "mini-plant", "monstera", "home-decor"],
+    dimensions: "3 x 2 inches",
+    materials: "Cotton yarn, polyester filling",
+  },
+  {
+    sellerKey: "seller1",
+    name: "Crochet Pinecone Autumn Set",
+    price: 28.0,
+    originalPrice: 34.0,
+    category: "textiles",
+    description:
+      "Set of colorful crochet pinecones with pumpkins and acorns. Perfect for autumn seasonal décor.",
+    stock: 12,
+    rating: 4.8,
+    reviewCount: 31,
+    featured: true,
+    tags: ["crochet", "pinecone", "autumn", "home-decor", "handmade"],
+    dimensions: "2.5 x 2 inches each, set of 7 pieces",
+    materials: "Cotton yarn, acrylic fiber",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Pinecone Hedgehog Figurine",
+    price: 19.99,
+    originalPrice: 25.0,
+    category: "mixed-materials",
+    description:
+      "Adorable hedgehog figurine made with a natural pinecone and handmade details.",
+    stock: 17,
+    rating: 4.9,
+    reviewCount: 27,
+    featured: true,
+    tags: ["pinecone", "hedgehog", "nature", "decor", "handcrafted"],
+    dimensions: "3 x 2.5 inches",
+    materials: "Natural pinecone, wood fiber, felt, glue",
+  },
+  {
+    sellerKey: "seller2",
+    name: "Bohemian Macrame Leaf Bracelet",
+    price: 18.5,
+    originalPrice: 24.0,
+    category: "jewelry",
+    description:
+      "Handwoven macrame bracelet with leaf pattern in earthy tones. Adjustable and nature-inspired design.",
+    stock: 28,
+    rating: 4.7,
+    reviewCount: 42,
+    featured: false,
+    tags: ["macrame", "bracelet", "bohemian", "jewelry", "handwoven"],
+    dimensions: "Adjustable 6-9 inches, 1.5 inches wide",
+    materials: "Waxed cotton cord, natural dyes",
+  },
+  {
+    sellerKey: "seller1",
+    name: "Mystical Raven Wall Hanging",
+    price: 89.0,
+    originalPrice: 115.0,
+    category: "textiles",
+    description:
+      "Dramatic black macrame raven wall art with glowing eyes. Statement piece for gothic or mystical home décor.",
+    stock: 5,
+    rating: 5.0,
+    reviewCount: 19,
+    featured: true,
+    tags: ["macrame", "wall-hanging", "raven", "gothic", "statement-piece"],
+    dimensions: "24 x 36 inches",
+    materials: "Black macrame cord, wooden dowel",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Artisan Leather Feather Keychains",
+    price: 16.99,
+    originalPrice: 22.0,
+    category: "leather",
+    description:
+      "Collection of handcrafted leather feather keychains with unique tribal and skull designs.",
+    stock: 24,
+    rating: 4.8,
+    reviewCount: 36,
+    featured: false,
+    tags: ["leather", "keychain", "feather", "tribal", "accessories"],
+    dimensions: "4-5 inches long",
+    materials: "Genuine leather, metal charms, beads, paint",
+  },
+  {
+    sellerKey: "seller2",
+    name: "Celestial Moon Necklace",
+    price: 34.99,
+    originalPrice: 42.0,
+    category: "jewelry",
+    description:
+      "Mystical crescent moon pendant with floral details and black crystal drop.",
+    stock: 15,
+    rating: 4.9,
+    reviewCount: 44,
+    featured: true,
+    tags: ["jewelry", "necklace", "celestial", "moon", "polymer-clay"],
+    dimensions: "Pendant: 2 inches, Chain: 18 inches",
+    materials: "Polymer clay, gold-plated chain, crystal",
+  },
+  {
+    sellerKey: "seller2",
+    name: "Fire Dragon Pendant",
+    price: 42.0,
+    originalPrice: 52.0,
+    category: "jewelry",
+    description:
+      "Striking black and orange lava dragon necklace. Hand-sculpted with glowing ember effect.",
+    stock: 8,
+    rating: 5.0,
+    reviewCount: 31,
+    featured: true,
+    tags: ["jewelry", "dragon", "pendant", "fantasy", "sculpture"],
+    dimensions: "Pendant: 3 x 2 inches",
+    materials: "Polymer clay, black cord, metal bail",
+  },
+  {
+    sellerKey: "seller1",
+    name: "Whimsical Floral Curtain Garland",
+    price: 64.99,
+    originalPrice: 78.0,
+    category: "textiles",
+    description:
+      "Colorful crochet flower garland strands. Perfect for window decoration or photo backdrop.",
+    stock: 6,
+    rating: 4.9,
+    reviewCount: 27,
+    featured: true,
+    tags: ["crochet", "garland", "flowers", "home-decor", "bohemian"],
+    dimensions: "Each strand 48-60 inches long",
+    materials: "Cotton yarn in various colors",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Woodland Creature Collection",
+    price: 21.99,
+    originalPrice: 28.0,
+    category: "mixed-materials",
+    description:
+      "Handcrafted woodland animal figurines made with natural pinecones.",
+    stock: 13,
+    rating: 4.8,
+    reviewCount: 22,
+    featured: false,
+    tags: ["woodland", "animal", "figurine", "nature", "handcrafted"],
+    dimensions: "3-4 inches",
+    materials: "Natural pinecone, felt, wood, non-toxic glue",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Rustic Natural Material Bundle",
+    price: 25.0,
+    originalPrice: 32.0,
+    category: "mixed-materials",
+    description:
+      "Assorted natural craft materials including pinecones, acorns, and seasonal elements.",
+    stock: 20,
+    rating: 4.6,
+    reviewCount: 15,
+    featured: false,
+    tags: ["natural", "materials", "pinecone", "craft-supplies", "woodland"],
+    dimensions: "Varies, assorted pieces",
+    materials: "Natural pinecones, acorns, dried elements",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Mixed Artisan Craft Set",
+    price: 29.99,
+    originalPrice: 38.0,
+    category: "mixed-materials",
+    description:
+      "Curated collection of handmade items and craft materials. Perfect for DIY enthusiasts.",
+    stock: 18,
+    rating: 4.5,
+    reviewCount: 28,
+    featured: false,
+    tags: ["mixed", "bundle", "craft", "assorted", "handmade"],
+    dimensions: "Bundle includes 6-8 items",
+    materials: "Various handmade materials",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Artisan Sampler Collection",
+    price: 32.5,
+    originalPrice: 40.0,
+    category: "mixed-materials",
+    description:
+      "Sample collection of various handcrafted items showcasing different techniques.",
+    stock: 12,
+    rating: 4.7,
+    reviewCount: 34,
+    featured: false,
+    tags: ["sampler", "variety", "handmade", "collection", "artisan"],
+    dimensions: "Varies by collection",
+    materials: "Mixed artisan materials",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Handcrafted Variety Pack",
+    price: 27.99,
+    originalPrice: 35.0,
+    category: "mixed-materials",
+    description:
+      "Assorted handmade items perfect for gifts, crafts, or personal collection.",
+    stock: 16,
+    rating: 4.6,
+    reviewCount: 21,
+    featured: false,
+    tags: ["variety", "mixed", "gift", "assorted", "surprise"],
+    dimensions: "Pack includes 5-7 pieces",
+    materials: "Various handmade materials",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Eclectic Craft Bundle",
+    price: 35.0,
+    originalPrice: 44.0,
+    category: "mixed-materials",
+    description:
+      "Unique bundle of handcrafted items representing different artistic styles.",
+    stock: 10,
+    rating: 4.8,
+    reviewCount: 26,
+    featured: false,
+    tags: ["eclectic", "bundle", "artistic", "diverse", "unique"],
+    dimensions: "Bundle varies",
+    materials: "Mixed craft materials",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Artisan Discovery Box",
+    price: 38.99,
+    originalPrice: 48.0,
+    category: "mixed-materials",
+    description:
+      "Curated discovery box filled with handmade surprises from local artisans.",
+    stock: 14,
+    rating: 4.9,
+    reviewCount: 38,
+    featured: true,
+    tags: ["discovery", "box", "curated", "surprise", "variety"],
+    dimensions: "Box: 8 x 8 x 4 inches",
+    materials: "Various handcrafted items",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Heritage Craft Sampler",
+    price: 31.5,
+    originalPrice: 39.0,
+    category: "mixed-materials",
+    description:
+      "Sample collection showcasing traditional and contemporary handcraft techniques.",
+    stock: 11,
+    rating: 4.7,
+    reviewCount: 29,
+    featured: false,
+    tags: ["heritage", "traditional", "sampler", "cultural", "craft"],
+    dimensions: "Varies by collection",
+    materials: "Mixed traditional and modern materials",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Maker's Choice Collection",
+    price: 33.99,
+    originalPrice: 42.0,
+    category: "mixed-materials",
+    description:
+      "Handpicked selection of artisan favorites reflecting the maker's personal style.",
+    stock: 13,
+    rating: 4.8,
+    reviewCount: 32,
+    featured: false,
+    tags: ["makers-choice", "artisan-pick", "favorite", "unique", "special"],
+    dimensions: "Varies, 6-8 items included",
+    materials: "Artisan-selected materials",
+  },
+  {
+    sellerKey: "seller3",
+    name: "Signature Artisan Box",
+    price: 44.99,
+    originalPrice: 55.0,
+    category: "mixed-materials",
+    description:
+      "Premium collection of signature handmade pieces from featured artisans.",
+    stock: 7,
+    rating: 5.0,
+    reviewCount: 41,
+    featured: true,
+    tags: ["premium", "signature", "luxury", "curated", "collector"],
+    dimensions: "Premium box, 8-10 select pieces",
+    materials: "Premium artisan materials",
+  },
+];
+
+export function withImages(product) {
+  return {
+    ...product,
+    images: img(product.category),
+    status: "active",
+  };
+}
