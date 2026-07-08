@@ -13,7 +13,6 @@ This folder contains architecture documentation in two formats:
 
 | File | Description |
 |------|-------------|
-| [health-check.md](./health-check.md) | Project health & gap analysis |
 | [01-class-diagram.md](./01-class-diagram.md) | Domain, backend layers, frontend classes |
 | [02-pipeline.md](./02-pipeline.md) | HTTP, auth, product-create, buyer journey, dev workflow |
 | [03-use-cases.md](./03-use-cases.md) | Actors & use cases with route access matrix |
@@ -42,5 +41,3 @@ This overwrites all four `.mdj` files with fresh model elements **and** diagram 
 
 ## Related docs
 
-- [`../AGENTS.md`](../AGENTS.md) — agent handoff & phase tracker
-- [`../PROMPT-backend-full.md`](../PROMPT-backend-full.md) — backend architecture guide

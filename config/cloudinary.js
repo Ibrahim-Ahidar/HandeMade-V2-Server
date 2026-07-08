@@ -52,5 +52,3 @@ export async function uploadBuffersToCloudinary(buffers, sellerId) {
   }
   return urls;
 }
-
-export { cloudinary };
