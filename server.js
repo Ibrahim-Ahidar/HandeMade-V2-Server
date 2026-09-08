@@ -45,6 +45,11 @@ connectDB();
 
 app.use(helmetMiddleware);
 app.use(cors(corsOptions));
+
+app.get("/health", (_req, res) => {
+  res.json({ ok: true });
+});
+
 app.use(generalLimiter);
 app.use(cookieParser());
 app.use(express.json({ limit: JSON_BODY_LIMIT }));
